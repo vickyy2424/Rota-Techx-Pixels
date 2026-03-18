@@ -1,0 +1,152 @@
+[
+  {
+    "id": "frontend",
+    "title": "Frontend Developer",
+    "icon": "🖥️",
+    "description": "Build user interfaces and interactive web experiences",
+    "requiredSkills": ["HTML", "CSS", "JavaScript", "React", "TypeScript", "Git", "Responsive Design", "REST APIs"],
+    "nicehaveSkills": ["Vue.js", "Angular", "Next.js", "Webpack", "Testing (Jest)", "Figma"],
+    "averageSalary": "₹6-18 LPA",
+    "demandLevel": "High",
+    "roadmap": [
+      { "step": 1, "title": "Master HTML & CSS", "duration": "4 weeks", "resources": ["MDN Web Docs", "freeCodeCamp", "CSS Tricks"] },
+      { "step": 2, "title": "JavaScript Fundamentals", "duration": "6 weeks", "resources": ["javascript.info", "Eloquent JavaScript", "YouTube: Traversy Media"] },
+      { "step": 3, "title": "React.js", "duration": "6 weeks", "resources": ["React Official Docs", "Scrimba React Course", "TakeUForward"] },
+      { "step": 4, "title": "TypeScript & Advanced JS", "duration": "4 weeks", "resources": ["TypeScript Docs", "Total TypeScript"] },
+      { "step": 5, "title": "Build Projects", "duration": "4 weeks", "resources": ["GitHub", "LeetCode", "GeeksforGeeks"] },
+      { "step": 6, "title": "Soft Skills & Professional Dev", "duration": "Ongoing", "resources": ["LinkedIn Learning", "Coursera Communication"] }
+    ],
+    "projects": [
+      "Personal Portfolio Website",
+      "E-Commerce Product Page",
+      "Weather App with API",
+      "Task Management Dashboard"
+    ],
+    "softSkills": ["Communication", "Attention to Detail", "Creativity", "Team Collaboration"],
+    "platforms": {
+      "practice": ["LeetCode", "Frontend Mentor"],
+      "learn": ["Udemy", "freeCodeCamp", "Scrimba"],
+      "community": ["Stack Overflow", "Dev.to", "GitHub"]
+    }
+  },
+  {
+    "id": "backend",
+    "title": "Backend Developer",
+    "icon": "⚙️",
+    "description": "Design and build server-side logic, APIs, and databases",
+    "requiredSkills": ["Node.js", "Python", "SQL", "REST APIs", "Git", "Linux", "Authentication", "Database Design"],
+    "nicehaveSkills": ["Docker", "Redis", "GraphQL", "AWS", "MongoDB", "Express.js"],
+    "averageSalary": "₹7-20 LPA",
+    "demandLevel": "High",
+    "roadmap": [
+      { "step": 1, "title": "Programming Fundamentals (Python/Node)", "duration": "6 weeks", "resources": ["CS50", "GeeksforGeeks", "TakeUForward"] },
+      { "step": 2, "title": "Databases & SQL", "duration": "4 weeks", "resources": ["PostgreSQL Tutorial", "SQLZoo", "SQLBOLT"] },
+      { "step": 3, "title": "REST API Development", "duration": "5 weeks", "resources": ["Express.js Docs", "FastAPI Docs", "Postman Learning"] },
+      { "step": 4, "title": "Authentication & Security", "duration": "3 weeks", "resources": ["OWASP", "JWT.io", "Auth0 Docs"] },
+      { "step": 5, "title": "Cloud & Deployment", "duration": "4 weeks", "resources": ["AWS Free Tier", "Heroku Docs", "Railway"] },
+      { "step": 6, "title": "Soft Skills & Communication", "duration": "Ongoing", "resources": ["Toastmasters", "LinkedIn Learning"] }
+    ],
+    "projects": [
+      "REST API for a Blog Platform",
+      "User Authentication System",
+      "Real-time Chat Backend",
+      "E-Commerce Order Management API"
+    ],
+    "softSkills": ["Problem Solving", "Analytical Thinking", "Communication", "Documentation"],
+    "platforms": {
+      "practice": ["LeetCode", "HackerRank", "Codeforces"],
+      "learn": ["Udemy", "Coursera", "GeeksforGeeks"],
+      "community": ["Stack Overflow", "Reddit r/backend", "GitHub"]
+    }
+  },
+  {
+    "id": "fullstack",
+    "title": "Full Stack Developer",
+    "icon": "🔗",
+    "description": "Work across both frontend and backend to build complete applications",
+    "requiredSkills": ["HTML", "CSS", "JavaScript", "React", "Node.js", "SQL", "REST APIs", "Git", "MongoDB"],
+    "nicehaveSkills": ["TypeScript", "Docker", "AWS", "GraphQL", "Testing", "CI/CD"],
+    "averageSalary": "₹8-25 LPA",
+    "demandLevel": "Very High",
+    "roadmap": [
+      { "step": 1, "title": "Frontend Basics (HTML/CSS/JS)", "duration": "6 weeks", "resources": ["freeCodeCamp", "The Odin Project", "MDN"] },
+      { "step": 2, "title": "React.js", "duration": "5 weeks", "resources": ["Scrimba", "React Docs", "TakeUForward"] },
+      { "step": 3, "title": "Backend with Node.js & Express", "duration": "5 weeks", "resources": ["Node.js Docs", "Express Guide", "Traversy Media"] },
+      { "step": 4, "title": "Databases (SQL + MongoDB)", "duration": "4 weeks", "resources": ["MongoDB University", "SQLZoo", "GeeksforGeeks"] },
+      { "step": 5, "title": "Full Stack Projects", "duration": "6 weeks", "resources": ["GitHub", "LeetCode", "Dev.to"] },
+      { "step": 6, "title": "Deployment & DevOps Basics", "duration": "3 weeks", "resources": ["Vercel", "Render", "Railway"] }
+    ],
+    "projects": [
+      "Full Stack Blog App",
+      "Social Media Clone",
+      "Project Management Tool",
+      "Real-time Chat App"
+    ],
+    "softSkills": ["Versatility", "Problem Solving", "Time Management", "Communication"],
+    "platforms": {
+      "practice": ["LeetCode", "GeeksforGeeks", "Frontend Mentor"],
+      "learn": ["The Odin Project", "freeCodeCamp", "Udemy"],
+      "community": ["Stack Overflow", "GitHub", "Dev.to"]
+    }
+  },
+  {
+    "id": "aws",
+    "title": "AWS Cloud Engineer",
+    "icon": "☁️",
+    "description": "Design and manage scalable cloud infrastructure on AWS",
+    "requiredSkills": ["AWS", "Linux", "Networking", "Python", "Terraform", "Docker", "Security", "Monitoring"],
+    "nicehaveSkills": ["Kubernetes", "Ansible", "CI/CD", "Serverless", "Cost Optimization"],
+    "averageSalary": "₹10-30 LPA",
+    "demandLevel": "Very High",
+    "roadmap": [
+      { "step": 1, "title": "Linux & Networking Fundamentals", "duration": "4 weeks", "resources": ["Linux Journey", "NetworkChuck", "GeeksforGeeks"] },
+      { "step": 2, "title": "AWS Core Services", "duration": "6 weeks", "resources": ["AWS Free Tier", "A Cloud Guru", "Stephane Maarek (Udemy)"] },
+      { "step": 3, "title": "Infrastructure as Code (Terraform)", "duration": "4 weeks", "resources": ["Terraform Docs", "HashiCorp Learn"] },
+      { "step": 4, "title": "Docker & Containers", "duration": "3 weeks", "resources": ["Docker Docs", "Play with Docker", "TechWorld with Nana"] },
+      { "step": 5, "title": "AWS Certification (SAA)", "duration": "8 weeks", "resources": ["AWS Training", "Tutorials Dojo", "Stephane Maarek"] },
+      { "step": 6, "title": "Communication & Documentation", "duration": "Ongoing", "resources": ["Confluence", "Notion", "Technical Writing Courses"] }
+    ],
+    "projects": [
+      "Deploy a 3-Tier Web App on AWS",
+      "Serverless API with Lambda",
+      "CI/CD Pipeline with CodePipeline",
+      "Infrastructure Monitoring Dashboard"
+    ],
+    "softSkills": ["Problem Solving", "Documentation", "Communication", "Incident Management"],
+    "platforms": {
+      "practice": ["AWS Free Tier", "A Cloud Guru Labs", "Qwiklabs"],
+      "learn": ["Udemy", "A Cloud Guru", "Linux Foundation"],
+      "community": ["r/aws", "Cloud Slack Communities", "TechWorld with Nana"]
+    }
+  },
+  {
+    "id": "software",
+    "title": "Software Engineer",
+    "icon": "💻",
+    "description": "Design, develop, and maintain high-quality software systems",
+    "requiredSkills": ["Data Structures", "Algorithms", "OOP", "Git", "Problem Solving", "System Design", "Testing", "Java/Python/C++"],
+    "nicehaveSkills": ["Design Patterns", "Microservices", "Cloud", "CI/CD", "Agile/Scrum"],
+    "averageSalary": "₹8-30 LPA",
+    "demandLevel": "Very High",
+    "roadmap": [
+      { "step": 1, "title": "Programming Language Mastery", "duration": "6 weeks", "resources": ["GeeksforGeeks", "TakeUForward", "CS50"] },
+      { "step": 2, "title": "Data Structures & Algorithms", "duration": "12 weeks", "resources": ["LeetCode", "TakeUForward", "Striver's SDE Sheet"] },
+      { "step": 3, "title": "Object Oriented Programming", "duration": "4 weeks", "resources": ["GeeksforGeeks OOP", "Refactoring.Guru", "YouTube"] },
+      { "step": 4, "title": "System Design", "duration": "6 weeks", "resources": ["Grokking System Design", "ByteByteGo", "GitHub: System Design Primer"] },
+      { "step": 5, "title": "Internship / Open Source Contribution", "duration": "3 months", "resources": ["GitHub", "GSoC", "Internshala"] },
+      { "step": 6, "title": "Interview Preparation & Soft Skills", "duration": "4 weeks", "resources": ["LeetCode", "InterviewBit", "LinkedIn"] }
+    ],
+    "projects": [
+      "Library Management System",
+      "Mini Compiler / Interpreter",
+      "Distributed Systems Project",
+      "Algorithmic Problem Set"
+    ],
+    "softSkills": ["Analytical Thinking", "Communication", "Teamwork", "Continuous Learning"],
+    "platforms": {
+      "practice": ["LeetCode", "Codeforces", "HackerRank"],
+      "learn": ["GeeksforGeeks", "TakeUForward", "Coursera"],
+      "community": ["Stack Overflow", "GitHub", "Codeforces"]
+    }
+  }
+]
