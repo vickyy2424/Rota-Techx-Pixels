@@ -1,185 +1,123 @@
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { motion, AnimatePresence } from 'framer-motion'
-
-const ALL_SKILLS = [
-  'HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Vue.js', 'Angular', 'Next.js',
-  'Node.js', 'Python', 'Java', 'C++', 'SQL', 'MongoDB', 'REST APIs', 'GraphQL',
-  'Git', 'Docker', 'AWS', 'Linux', 'Testing (Jest)', 'Figma', 'Responsive Design',
-  'TypeScript', 'Express.js', 'Redis', 'Kubernetes', 'CI/CD', 'System Design',
-  'Data Structures', 'Algorithms', 'OOP', 'Networking', 'Authentication'
-]
-
-const STRENGTHS = ['Problem Solving', 'Creativity', 'Communication', 'Leadership', 'Analytical Thinking', 'Teamwork', 'Time Management']
-const WEAKNESSES = ['Public Speaking', 'Time Management', 'Perfectionism', 'Delegation', 'Networking', 'Attention to Detail']
-
-const STEPS = ['Skills', 'Interests', 'Strengths', 'Certifications']
+import { motion } from 'framer-motion'
+import { useToast } from '../components/Toast'
+import api from '../utils/api'
 
 export default function ProfilePage() {
-  const navigate = useNavigate()
-  const [step, setStep] = useState(0)
-  const [skills, setSkills] = useState([])
+  const [step, setStep] = useState(1)
+  const [availableSkills, setAvailableSkills] = useState([])
+  const [selectedSkills, setSelectedSkills] = useState([])
+  const [customSkill, setCustomSkill] = useState('')
   const [interests, setInterests] = useState('')
-  const [strengths, setStrengths] = useState([])
-  const [weaknesses, setWeaknesses] = useState([])
-  const [certs, setCerts] = useState('')
+  const [certifications, setCertifications] = useState('')
+  const navigate = useNavigate()
+  const toast = useToast()
 
-  const toggleSkill = (s) => setSkills(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s])
-  const toggleStrength = (s) => setStrengths(prev => prev.includes(s) ? prev.filter(x => x !== s) : [...prev, s])
-  const toggleWeakness = (w) => setWeaknesses(prev => prev.includes(w) ? prev.filter(x => x !== w) : [...prev, w])
+  useEffect(() => {
+    api.get('/skills/skills').then(res => setAvailableSkills(res.data.skills || [])).catch(() => {})
+    // Load from existing profile
+    api.get('/jobseeker/profile').then(res => {
+      if (res.data.profile) {
+        setSelectedSkills(res.data.profile.skills || [])
+        setInterests((res.data.profile.interests || []).join(', '))
+        setCertifications((res.data.profile.certifications || []).join(', '))
+      }
+    }).catch(() => {})
+  }, [])
 
-  const handleFinish = () => {
-    localStorage.setItem('sb_profile', JSON.stringify({ skills, interests, strengths, weaknesses, certs }))
+  const toggleSkill = (skill) => {
+    setSelectedSkills(prev => prev.includes(skill) ? prev.filter(s => s !== skill) : [...prev, skill])
+  }
+
+  const addCustomSkill = () => {
+    if (customSkill.trim() && !selectedSkills.includes(customSkill.trim())) {
+      setSelectedSkills([...selectedSkills, customSkill.trim()])
+      setCustomSkill('')
+    }
+  }
+
+  const handleSubmit = async () => {
+    if (selectedSkills.length === 0) { toast.error('Select at least one skill'); return }
+
+    // Save to profile
+    try {
+      const profileData = {
+        skills: selectedSkills,
+        interests: interests.split(',').map(s => s.trim()).filter(Boolean),
+        certifications: certifications.split(',').map(s => s.trim()).filter(Boolean)
+      }
+      await api.put('/jobseeker/profile', profileData).catch(() =>
+        api.post('/jobseeker/profile', { ...profileData, fullName: 'User' })
+      )
+    } catch {}
+
+    // Store for results page
+    localStorage.setItem('skillbridge_skills', JSON.stringify(selectedSkills))
+    localStorage.setItem('skillbridge_interests', interests)
+    localStorage.setItem('skillbridge_certs', certifications)
+
     navigate('/processing')
   }
 
   return (
-    <div className="page">
-      <div className="container" style={{ maxWidth: '680px' }}>
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-          <div style={{ textAlign: 'center', marginBottom: '36px' }}>
-            <h1 className="section-title">Build Your <span className="gradient-text">Profile</span></h1>
-            <p style={{ color: 'var(--text-secondary)' }}>Help us understand you better – step {step + 1} of {STEPS.length}</p>
-          </div>
+    <div className="page-container">
+      <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+        <h1 className="page-title">🎯 Skill Profile Analysis</h1>
+        <p className="page-subtitle">Select your skills and we'll match you with the best career paths</p>
 
-          {/* Stepper */}
-          <div className="stepper">
-            {STEPS.map((label, i) => (
-              <React.Fragment key={i}>
-                <div className="stepper-item">
-                  <div className={`stepper-circle ${i < step ? 'completed' : i === step ? 'active' : ''}`}>
-                    {i < step ? '✓' : i + 1}
-                  </div>
-                  <span className={`stepper-label ${i === step ? 'gradient-text' : ''}`}>{label}</span>
-                </div>
-                {i < STEPS.length - 1 && <div className={`stepper-line ${i < step ? 'completed' : ''}`} />}
-              </React.Fragment>
-            ))}
-          </div>
+        <div className="glass-card">
+          {step === 1 && (
+            <div>
+              <h3>Step 1: Select Your Skills</h3>
+              <div className="skill-selector">
+                {availableSkills.map(skill => (
+                  <button key={skill} className={`skill-chip ${selectedSkills.includes(skill) ? 'active' : ''}`} onClick={() => toggleSkill(skill)}>
+                    {selectedSkills.includes(skill) ? '✅' : '➕'} {skill}
+                  </button>
+                ))}
+              </div>
+              <div className="custom-skill-row">
+                <input type="text" value={customSkill} onChange={e => setCustomSkill(e.target.value)} placeholder="Add custom skill" onKeyDown={e => e.key === 'Enter' && (e.preventDefault(), addCustomSkill())} />
+                <button onClick={addCustomSkill} className="btn btn-secondary btn-sm">Add</button>
+              </div>
+              <p className="selected-count">{selectedSkills.length} skills selected</p>
+              <button className="btn btn-primary btn-lg" onClick={() => setStep(2)} disabled={selectedSkills.length === 0}>Next →</button>
+            </div>
+          )}
 
-          {/* Progress */}
-          <div style={{ marginBottom: '32px' }}>
-            <div className="progress-bar-wrapper">
-              <div className="progress-bar-fill" style={{ width: `${((step) / STEPS.length) * 100}%` }} />
+          {step === 2 && (
+            <div>
+              <h3>Step 2: Interests & Certifications</h3>
+              <div className="form-group">
+                <label>Interests (comma separated)</label>
+                <input type="text" value={interests} onChange={e => setInterests(e.target.value)} placeholder="Web Development, AI, Cloud" />
+              </div>
+              <div className="form-group">
+                <label>Certifications (comma separated)</label>
+                <input type="text" value={certifications} onChange={e => setCertifications(e.target.value)} placeholder="AWS SAA, Google Cloud" />
+              </div>
+              <div className="btn-row">
+                <button className="btn btn-secondary" onClick={() => setStep(1)}>← Back</button>
+                <button className="btn btn-primary btn-lg" onClick={handleSubmit}>🔍 Analyze My Skills</button>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {selectedSkills.length > 0 && (
+          <div className="glass-card" style={{ marginTop: '1rem' }}>
+            <h4>Your Selected Skills</h4>
+            <div className="skill-tags">
+              {selectedSkills.map(s => (
+                <span key={s} className="tag tag-skill" onClick={() => toggleSkill(s)} style={{ cursor: 'pointer' }}>
+                  {s} ✕
+                </span>
+              ))}
             </div>
           </div>
-
-          {/* Step Content */}
-          <AnimatePresence mode="wait">
-            <motion.div
-              key={step}
-              initial={{ opacity: 0, x: 30 }}
-              animate={{ opacity: 1, x: 0 }}
-              exit={{ opacity: 0, x: -30 }}
-              transition={{ duration: 0.3 }}
-              className="card"
-            >
-              {/* Step 0: Skills */}
-              {step === 0 && (
-                <div>
-                  <h3 style={{ marginBottom: '8px' }}>🛠 Select Your Skills</h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '24px' }}>
-                    Choose all skills you currently have ({skills.length} selected)
-                  </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px' }}>
-                    {ALL_SKILLS.filter((s, i, arr) => arr.indexOf(s) === i).map(skill => (
-                      <button key={skill} className={`chip ${skills.includes(skill) ? 'selected' : ''}`} onClick={() => toggleSkill(skill)}>
-                        {skills.includes(skill) ? '✓ ' : ''}{skill}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Step 1: Interests */}
-              {step === 1 && (
-                <div>
-                  <h3 style={{ marginBottom: '8px' }}>🎯 Your Interests & Goals</h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '24px' }}>
-                    Describe what excites you about tech and your career goals
-                  </p>
-                  <textarea
-                    className="form-input"
-                    placeholder="e.g. I love building user interfaces and want to specialize in React and modern web design. My goal is to work at a product company within 1 year..."
-                    value={interests}
-                    onChange={e => setInterests(e.target.value)}
-                    style={{ minHeight: '160px' }}
-                  />
-                </div>
-              )}
-
-              {/* Step 2: Strengths & Weaknesses */}
-              {step === 2 && (
-                <div>
-                  <h3 style={{ marginBottom: '8px' }}>💪 Strengths & Areas to Improve</h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '20px' }}>
-                    Be honest — this helps tailor your roadmap
-                  </p>
-                  <div style={{ marginBottom: '20px' }}>
-                    <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--accent-green)', marginBottom: '10px' }}>✅ STRENGTHS</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      {STRENGTHS.map(s => (
-                        <button key={s} className={`chip ${strengths.includes(s) ? 'selected' : ''}`} onClick={() => toggleStrength(s)}>{s}</button>
-                      ))}
-                    </div>
-                  </div>
-                  <div>
-                    <p style={{ fontSize: '0.85rem', fontWeight: 600, color: 'var(--accent-amber)', marginBottom: '10px' }}>⚠️ AREAS TO IMPROVE</p>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-                      {WEAKNESSES.map(w => (
-                        <button key={w} className={`chip ${weaknesses.includes(w) ? 'selected' : ''}`} onClick={() => toggleWeakness(w)}>{w}</button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              )}
-
-              {/* Step 3: Certifications */}
-              {step === 3 && (
-                <div>
-                  <h3 style={{ marginBottom: '8px' }}>🏅 Certifications & Achievements</h3>
-                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.9rem', marginBottom: '24px' }}>
-                    List any certifications, courses, or achievements you've completed
-                  </p>
-                  <textarea
-                    className="form-input"
-                    placeholder="e.g. AWS Cloud Practitioner, Responsive Web Design (freeCodeCamp), React Bootcamp Certificate..."
-                    value={certs}
-                    onChange={e => setCerts(e.target.value)}
-                    style={{ minHeight: '160px' }}
-                  />
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
-
-          {/* Navigation */}
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '28px' }}>
-            <button
-              className="btn btn-secondary"
-              onClick={() => setStep(s => s - 1)}
-              disabled={step === 0}
-              style={{ opacity: step === 0 ? 0.4 : 1 }}
-            >
-              ← Back
-            </button>
-            {step < STEPS.length - 1 ? (
-              <button className="btn btn-primary" onClick={() => setStep(s => s + 1)}>
-                Next →
-              </button>
-            ) : (
-              <motion.button
-                whileHover={{ scale: 1.03 }}
-                whileTap={{ scale: 0.97 }}
-                className="btn btn-primary"
-                onClick={handleFinish}
-              >
-                🚀 Analyze My Profile
-              </motion.button>
-            )}
-          </div>
-        </motion.div>
-      </div>
+        )}
+      </motion.div>
     </div>
   )
 }
